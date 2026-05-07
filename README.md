@@ -1,50 +1,131 @@
-# Welcome to your Expo app 👋
+# MyTodoApp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+MyTodoApp is an offline-first productivity app built with Expo + React Native.
 
-## Get started
+## Product Positioning
 
-1. Install dependencies
+MyTodoApp helps users turn daily chaos into an actionable plan with:
+- smart task prioritization (risk score)
+- focus execution (pomodoro + focus minute tracking)
+- meeting note to task extraction
+- reminder scheduling with local notifications
 
-   ```bash
-   npm install
-   ```
+## Core Features
 
-2. Start the app
+- task CRUD with archive and restore
+- category and priority system
+- due date and reminder date support
+- automatic local reminder scheduling/canceling
+- pomodoro timer connected to selected focus task
+- AI-style risk score and auto-schedule suggestions
+- TR/EN language support
+- light/dark/system theme
+- productivity stats dashboard
+- accessibility-enhanced controls (labels, roles, selected/disabled states, touch targets)
 
-   ```bash
-   npx expo start
-   ```
+## Tech Stack
 
-In the output, you'll find options to open the app in a
+- Expo SDK 54
+- React Native 0.81
+- Expo Router
+- Zustand + AsyncStorage persistence
+- Expo Notifications
+- TypeScript
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Local Development
 
 ```bash
-npm run reset-project
+npm install
+npm run start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Useful commands:
 
-## Learn more
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run test:e2e:flows
+npm run doctor
+npm run handoff:verify
+npm run handoff:preflight
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Machine migration guide:
+- `docs/DEVELOPER_HANDOFF.md`
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Analytics and Funnel Tracking
 
-## Join the community
+The app now tracks product funnel events locally (AsyncStorage buffer), including:
+- screen views
+- task create/complete/reopen/archive/delete
+- meeting extraction flow
+- focus task selection
+- pomodoro start/stop/session-logged
+- notification permission and reminder scheduling events
 
-Join our community of developers creating universal apps.
+Implementation files:
+- `utils/analytics.ts`
+- `hooks/use-screen-tracking.ts`
+- `app/(tabs)/explore.tsx` (live funnel + recent event debug panel)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Reminder Engine
+
+Reminder flow includes:
+- notification presentation setup
+- permission request flow
+- Android notification channel setup
+- automatic schedule/cancel sync based on task `reminderAt`
+
+Implementation files:
+- `utils/notifications.ts`
+- `hooks/use-reminder-scheduler.ts`
+- `app/_layout.tsx` (global scheduler hookup)
+
+## Tests
+
+A lightweight regression test suite is included and runnable with:
+
+```bash
+npm run test
+```
+
+Current tests cover:
+- task filtering and sorting selectors
+- meeting note parsing
+- risk scoring logic
+- auto-schedule logic
+
+Test file:
+- `tests/run-tests.ts`
+
+## E2E Tests
+
+Maestro flow-based E2E smoke suite is included.
+
+Validate flow integrity:
+
+```bash
+npm run test:e2e:flows
+```
+
+Detailed setup and run guide:
+- `docs/E2E_TESTING.md`
+
+## Architecture Notes
+
+Home screen architecture is being progressively modularized:
+- reusable filter UI moved to `components/tasks/`
+- date parsing/formatting moved to `utils/taskDateInput.ts`
+- screen tracking and reminder scheduling separated into dedicated hooks
+
+## Google Play Readiness
+
+Release checklist:
+- `docs/GOOGLE_PLAY_RELEASE_CHECKLIST.md`
+
+Key next metrics to optimize:
+- D1 retention
+- D7 retention
+- task completion rate
+- weekly active users

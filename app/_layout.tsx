@@ -4,6 +4,9 @@ import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useReminderScheduler } from '@/hooks/use-reminder-scheduler';
+import { useSettingsStore } from '@/store/useSettingsStore';
+import { useTaskStore } from '@/store/useTaskStore';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -11,6 +14,10 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const { language } = useSettingsStore();
+  const { tasks, updateTask } = useTaskStore();
+
+  useReminderScheduler(tasks, language, updateTask);
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
