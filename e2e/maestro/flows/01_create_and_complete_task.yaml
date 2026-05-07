@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Create and complete a task
+tags:
+  - smoke
+  - tasks
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: tasks-screen
+- tapOn:
+    id: tasks-add-title-input
+- inputText: E2E Task One
+- tapOn:
+    id: tasks-add-submit
+    enabled: true
+- assertVisible: E2E Task One
+- tapOn:
+    text: .*E2E Task One.*
+- assertVisible:
+    text: .*E2E Task One.*
+    checked: true

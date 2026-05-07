@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: Archive and restore task
+tags:
+  - smoke
+  - archive
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: tasks-screen
+- tapOn:
+    id: tasks-add-title-input
+- inputText: E2E Archive Task
+- tapOn:
+    id: tasks-add-submit
+    enabled: true
+- assertVisible: E2E Archive Task
+- tapOn:
+    id: task-item-archive-.*
+    index: 0
+- assertNotVisible: E2E Archive Task
+- tapOn:
+    id: nav-archive
+- assertVisible:
+    id: archive-screen
+- assertVisible: E2E Archive Task
+- tapOn:
+    id: archive-restore-.*
+    index: 0
+- tapOn:
+    id: nav-tasks
+- assertVisible:
+    id: tasks-screen
+- assertVisible: E2E Archive Task

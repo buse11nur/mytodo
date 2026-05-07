@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Navigation smoke test
+tags:
+  - smoke
+  - navigation
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: nav-tasks
+- tapOn:
+    id: nav-stats
+- assertVisible:
+    id: stats-screen
+- tapOn:
+    id: nav-archive
+- assertVisible:
+    id: archive-screen
+- tapOn:
+    id: nav-tasks
+- assertVisible:
+    id: tasks-screen
